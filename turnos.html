@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnos - Centro de Salud</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="https://www.turismomarchiquita.com.ar/wp-content/uploads/DSCN2407-1404310240.jpg" alt="Logo" height="40" class="d-inline-block align-text-top me-2">
+                Centro de Salud
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="medicos.html">Médicos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="turnos.html">Turnos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html" id="loginLink">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item d-none" id="logoutItem">
+                        <a class="nav-link" href="#" id="logoutLink">Cerrar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="mb-4">Sistema de Turnos</h1>
+        
+        <div class="alert alert-info">
+            <strong>Importante:</strong> Para reservar un turno, primero debe iniciar sesión en el sistema.
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Buscar turnos disponibles</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="searchTurnosForm">
+                            <div class="mb-3">
+                                <label for="medicoSelect" class="form-label">Médico</label>
+                                <select class="form-select" id="medicoSelect" required>
+                                    <option value="">Seleccione un médico</option>
+                                    <!-- Opciones se cargarán dinámicamente -->
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="fechaInput" class="form-label">Fecha</label>
+                                <input type="date" class="form-control" id="fechaInput" required min="">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Buscar turnos</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Turnos disponibles</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="turnosResults" class="text-center">
+                            <p class="text-muted">Seleccione un médico y una fecha para ver los turnos disponibles.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4 d-none" id="reservaSection">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">Reservar turno</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="reservaForm">
+                            <div class="mb-3">
+                                <label class="form-label">Turno seleccionado:</label>
+                                <p id="selectedTurnoInfo" class="fw-bold"></p>
+                            </div>
+                            <div class="mb-3">
+                                <label for="motivoInput" class="form-label">Motivo de la consulta</label>
+                                <textarea class="form-control" id="motivoInput" rows="2" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Confirmar reserva</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Contacto (igual que en index.html) -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Contacto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="contactName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="contactEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactPhone" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="contactPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactMessage" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="contactMessage" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Centro de Atención Primaria de la Salud</h5>
+                    <p>Dirección: Av. Siempre Viva 742, Springfield</p>
+                    <p>Teléfono: (123) 456-7890</p>
+                    <p>Email: info@centrosalud.com</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Horarios</h5>
+                    <p>Lunes a Viernes: 8:00 - 20:00</p>
+                    <p>Sábados: 9:00 - 13:00</p>
+                    <p>Urgencias: 24/7</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Síguenos en</h5>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i> Facebook</a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i> Twitter</a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram"></i> Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2023 Centro de Atención Primaria de la Salud. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthState();
+            
+            // Establecer fecha mínima como hoy
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('fechaInput').min = today;
+            
+            // Cargar médicos en el selector
+            loadMedicosForSelect("juan Perez");
+            
+            // Manejar búsqueda de turnos
+            document.getElementById('searchTurnosForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const medicoId = document.getElementById('medicoSelect').value;
+                const fecha = document.getElementById('fechaInput').value;
+                
+                if (medicoId && fecha) {
+                    searchTurnos(medicoId, fecha);
+                }
+            });
+            
+            // Manejar reserva de turno
+            document.getElementById('reservaForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const motivo = document.getElementById('motivoInput').value;
+                const selectedTurno = window.selectedTurno;
+                
+                if (selectedTurno && motivo) {
+                    reserveTurno(selectedTurno.id, motivo);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
